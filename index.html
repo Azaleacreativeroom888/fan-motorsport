@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PIT NOTE | モータースポーツの勉強サイト</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --black:#0a0a0c;
+  --panel:#16161b;
+  --line:#2a2a33;
+  --blue:#5cd6ff;
+  --red:#e3262e;
+  --text:#f2f4f7;
+  --muted:#a3a8b3;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--black);color:var(--text);font-family:"Noto Sans JP",system-ui,sans-serif;line-height:1.8}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+
+/* checkered strip */
+.check{height:16px;background:
+  repeating-conic-gradient(#fff 0 25%,#0a0a0c 0 50%) 0 0/16px 16px}
+
+header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding:16px 5vw;border-bottom:3px solid var(--red)}
+.logo{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:28px;letter-spacing:.04em;text-decoration:none}
+.logo span{color:var(--blue)}
+nav ul{display:flex;gap:24px;list-style:none;flex-wrap:wrap}
+nav a{text-decoration:none;font-weight:700;padding:4px 0;border-bottom:2px solid transparent}
+nav a:hover,nav a[aria-current]{border-bottom-color:var(--blue);color:var(--blue)}
+
+/* hero */
+.hero{padding:72px 5vw 64px;max-width:1100px;margin:0 auto}
+.lights{display:flex;gap:clamp(8px,2vw,20px);margin-bottom:40px}
+.lamp{width:clamp(36px,9vw,72px);aspect-ratio:1;border-radius:50%;background:#2a1013;border:3px solid #000;box-shadow:inset 0 0 0 3px #1b0b0d;transition:background .15s,box-shadow .15s}
+.lamp.on{background:var(--red);box-shadow:0 0 28px 6px rgba(227,38,46,.6)}
+.hero h1{font-family:"Barlow Condensed","Noto Sans JP",sans-serif;font-weight:800;font-size:clamp(48px,11vw,112px);line-height:1;letter-spacing:.01em}
+.hero h1 em{font-style:normal;color:var(--blue)}
+.hero p{max-width:34em;margin-top:24px;color:var(--muted);font-size:17px}
+.btns{display:flex;gap:14px;flex-wrap:wrap;margin-top:32px}
+.btn{display:inline-block;padding:12px 28px;font-weight:700;text-decoration:none;border:2px solid var(--blue);color:var(--blue)}
+.btn.main{background:var(--red);border-color:var(--red);color:#fff}
+.btn:hover{background:var(--blue);border-color:var(--blue);color:#000}
+.btn.main:hover{background:#fff;border-color:#fff;color:var(--red)}
+
+section{padding:56px 5vw;max-width:1100px;margin:0 auto}
+h2{font-family:"Barlow Condensed","Noto Sans JP",sans-serif;font-weight:800;font-size:36px;margin-bottom:8px;padding-left:14px;border-left:8px solid var(--red)}
+.lead{color:var(--muted);margin-bottom:28px;padding-left:22px}
+
+/* categories */
+.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.cat{background:var(--panel);border-top:4px solid var(--blue);padding:20px}
+.cat:nth-child(even){border-top-color:var(--red)}
+.cat h3{font-size:19px;margin-bottom:6px}
+.cat p{color:var(--muted);font-size:14px}
+
+/* flags */
+.flags{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.flag{display:flex;gap:14px;align-items:center;background:var(--panel);padding:12px 16px}
+.sw{flex:none;width:56px;height:38px;border:1px solid #000}
+.flag b{display:block}
+.flag span{color:var(--muted);font-size:13px}
+
+/* latest */
+.entries{display:grid;gap:12px}
+.entry{display:flex;gap:20px;background:var(--panel);padding:16px 20px;border-left:4px solid var(--blue)}
+.entry time{flex:none;font-family:"Barlow Condensed",sans-serif;font-weight:600;font-size:20px;color:var(--blue)}
+.more{margin-top:20px;text-align:right}
+.more a{color:var(--blue);font-weight:700}
+
+footer{margin-top:32px;text-align:center;padding:24px 5vw 32px;color:var(--muted);font-size:13px}
+
+@media (max-width:560px){.entry{flex-direction:column;gap:4px}}
+@media (prefers-reduced-motion:reduce){.lamp{transition:none}}
+</style>
+</head>
+<body>
+<div class="check" aria-hidden="true"></div>
+<header>
+  <a class="logo" href="index.html">PIT<span>NOTE</span></a>
+  <nav aria-label="メインメニュー">
+    <ul>
+      <li><a href="index.html" aria-current="page">ホーム</a></li>
+      <li><a href="blog.html">日記</a></li>
+      <li><a href="gallery.html">ギャラリー</a></li>
+      <li><a href="about.html">このサイトについて</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="lights" id="lights" aria-hidden="true">
+      <div class="lamp"></div><div class="lamp"></div><div class="lamp"></div><div class="lamp"></div><div class="lamp"></div>
+    </div>
+    <h1>モータースポーツを、<br><em>ゼロから</em>学ぶ。</h1>
+    <p>F1、ラリー、耐久レース、スーパーGT。ルールも歴史もマシンの仕組みも、ひとつずつ調べてまとめていく勉強ノートです。</p>
+    <div class="btns">
+      <a class="btn main" href="blog.html">日記を読む</a>
+      <a class="btn" href="gallery.html">ギャラリーを見る</a>
+    </div>
+  </div>
+
+  <section>
+    <h2>勉強するジャンル</h2>
+    <p class="lead">気になったカテゴリから順番に調べています。</p>
+    <div class="cats">
+      <div class="cat"><h3>F1</h3><p>世界最高峰のフォーミュラカーレース。歴代チャンピオンやルール、マシンの進化。</p></div>
+      <div class="cat"><h3>耐久レース</h3><p>ル・マン24時間やWECなど、長時間を走り切る戦略とチームワーク。</p></div>
+      <div class="cat"><h3>ラリー</h3><p>WRCを中心に、ダートや雪道を走るマシンとドライバーの技術。</p></div>
+      <div class="cat"><h3>日本のレース</h3><p>スーパーGT、スーパーフォーミュラ、鈴鹿や富士などのサーキット。</p></div>
+      <div class="cat"><h3>オートバイ</h3><p>MotoGPや鈴鹿8耐など、二輪レースの世界。</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>旗の意味</h2>
+    <p class="lead">レースの基本。コース上の合図を覚えておくと観戦がぐっと分かりやすくなります。</p>
+    <div class="flags">
+      <div class="flag"><div class="sw" style="background:#1fa84f"></div><div><b>グリーンフラッグ</b><span>コース上の危険が解除された</span></div></div>
+      <div class="flag"><div class="sw" style="background:#f4d21f"></div><div><b>イエローフラッグ</b><span>前方に危険あり。追い越し禁止</span></div></div>
+      <div class="flag"><div class="sw" style="background:var(--red)"></div><div><b>レッドフラッグ</b><span>レースを中断する</span></div></div>
+      <div class="flag"><div class="sw" style="background:#2f7de0"></div><div><b>ブルーフラッグ</b><span>後ろに速い車がいる。道を譲る</span></div></div>
+      <div class="flag"><div class="sw" style="background:#000;border-color:#fff"></div><div><b>ブラックフラッグ</b><span>失格。ピットに戻る</span></div></div>
+      <div class="flag"><div class="sw" style="background:repeating-conic-gradient(#fff 0 25%,#000 0 50%) 0 0/14px 14px"></div><div><b>チェッカーフラッグ</b><span>レース終了</span></div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>最新の日記</h2>
+    <p class="lead">勉強したことや観戦して思ったことを、日付つきで残しています。</p>
+    <div class="entries">
+      <article class="entry"><time datetime="2026-12-15">2026.12.15</time><p>サイトを作り始めました。まずはF1のポイントの仕組みから調べてみます。</p></article>
+      <article class="entry"><time datetime="2026-12-14">2026.12.14</time><p>ル・マン24時間の歴史を読んだ。昼と夜をまたいで走るのがすごい。</p></article>
+    </div>
+    <p class="more"><a href="blog.html">日記をもっと見る</a></p>
+  </section>
+</main>
+
+<footer>
+  <p>&copy; 2026 PIT NOTE</p>
+</footer>
+<div class="check" aria-hidden="true"></div>
+
+<script>
+(function(){
+  var lamps=document.querySelectorAll('.lamp');
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  lamps.forEach(function(l,i){setTimeout(function(){l.classList.add('on')},500+i*600)});
+  setTimeout(function(){lamps.forEach(function(l){l.classList.remove('on')})},500+5*600+900);
+})();
+</script>
+</body>
+</html>
